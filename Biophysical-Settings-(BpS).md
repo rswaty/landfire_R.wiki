@@ -60,7 +60,7 @@ bps_aoi_atts <- values(bps_aoi, dataframe = TRUE, na.rm = TRUE) %>%
   # Arrange the dataframe in descending order of relative percentage
   arrange(desc(REL_PERCENT))
 
-# Write the bps_aoi raster to a file with specified options
+# Write the bps_aoi raster to a file with options for reading into ArcGIS Pro and QGIS.
 writeRaster(bps_aoi, "outputs/bps_aoi.tif",
             gdal = c("COMPRESS=NONE", "TFW=YES"),
             datatype = "INT2S",
