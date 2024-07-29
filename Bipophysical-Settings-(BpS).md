@@ -3,7 +3,7 @@ The code below is used to process LANDFIRE's [Biophysical Settings](https://land
 
 ## Load in area of interest shapefile for crop and mask operations
 
-```{r read shapefile}
+```{r read datasets}
 # Read the shapefile from the "inputs/" directory
 shp <- st_read("inputs/aoi/") %>% 
   # Transform the coordinate reference system to EPSG:5070
@@ -19,11 +19,21 @@ vect(shp)
 # Plot the shapefile
 plot(shp)
 
+# Load the raster file from the specified path
+bps_aoi <- rast("inputs/LF2020_BPS_220_CONUS/LC20_BPS_220.tif") %>%
+  # Crop the raster to the extent of the shapefile
+  crop(shp) %>%
+  # Mask the raster using the shapefile
+  mask(shp)
+
+# Read the CSV file containing attributes into a dataframe
+bps_conus_atts <- read.csv("inputs/LF2020_BPS_220_CONUS/LF20_BPS_220.csv")
+
+
 ```
 
 ## Crop and mask raster, build attribute table, write files to outputs folder
 
-ADD READING IN RASTER AND .CSV
 
 ```{r process raster}
 # Assign the first level of bps_aoi to bps_conus_atts
