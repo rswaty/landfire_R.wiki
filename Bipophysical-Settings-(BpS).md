@@ -72,3 +72,61 @@ write.dbf(bps_aoi_atts, "outputs/bps_aoi.tif.vat.dbf")
 # Write the bps_aoi_atts dataframe to a CSV file
 write.csv(bps_aoi_atts, "outputs/bps_aoi_attributes.csv")
 ```
+## Write files for mapping BpS data in QGIS
+
+**Use this code with caution.**  We often make quick maps of the top most BpSs for a place by the BpS name.  This can mask information such as the more rare BpSs and the fact that many landscapes will have multiple variants of a BpS if the landscape crosses LANDFIRE [Map Zones](https://www.landfirereview.org/IMG/USmapzones-v1_July2015.jpg)
+
+Code based on instructions at https://pvanb.wordpress.com/2014/02/05/creating-a-qgis-color-map-from-text-file/.  There now more raster attribute functions in QGIS which may make this step for mapping unnecessary. 
+
+```{r make color file for QGIS}
+# Filter out rows where BPS_NAME is "Open Water" or "Barren-Rock/Sand/Clay"
+summary_bps_name <- bps_aoi_atts %>%
+   subset(BPS_NAME != "Open Water" & BPS_NAME != "Barren-Rock/Sand/Clay") %>%
+   # Group by BPS_NAME
+   group_by(BPS_NAME) %>%
+   # Summarize the total relative percentage for each BPS_NAME
+   summarise(bps_name_totals = sum(REL_PERCENT)) %>%
+   # Ungroup the dataframe
+   ungroup()
+
+# Filter groups where the total relative percentage is greater than or equal to 1
+top_groups <- summary_bps_name %>%
+  filter(bps_name_totals >= 1)
+
+# Filter the original attributes dataframe to include only the top groups
+filtered_bps_name_groups <- bps_aoi_atts %>%
+   filter(BPS_NAME %in% top_groups$BPS_NAME)
+
+# Create a color file dataframe with an additional column 'z' set to 255
+bps_color_file <- filtered_bps_name_groups %>%
+       add_column(z = 255) %>%
+       # Select specific columns and arrange by BPS_NAME
+       dplyr::select(
+              VALUE,
+              R,
+              G,
+              B,
+              z,
+              BPS_NAME)  %>%
+       arrange(BPS_NAME) 
+
+# Define a vector of geography names to be removed from BPS_NAME
+geographies <- c(
+                "Boreal ",
+                "Central Interior and Appalachian ",
+                "Great Lakes ",
+                "Laurentian ",
+                "Laurentian-Acadian ",
+                "North-Central Interior ")
+
+# Remove the specified geography names from BPS_NAME
+bps_color_file$BPS_NAME <- gsub(paste(geographies, collapse = "|"), "", bps_color_file$BPS_NAME)
+
+# Write the color file dataframe to a text file without row names, column names, or quotes
+write.table(bps_color_file, file = "outputs/bps_color_file.txt", sep = ",",
+                row.names = FALSE, col.names = FALSE, quote = FALSE)
+
+```
+
+
+
