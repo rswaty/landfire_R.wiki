@@ -28,3 +28,6 @@ ADD DATA FOR THIS WIKI
 ## The fine print
 
 We currently use this code often, but things break, packages get updated, and we may make improvements we forget to upload here.  Additionally, many LANDFIRE datasets are being updated annually (!) so input dataset names will always need to be checked. 
+
+[aoi.zip](https://github.com/user-attachments/files/16418594/aoi.zip)
+
