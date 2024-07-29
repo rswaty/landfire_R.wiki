@@ -11,11 +11,15 @@ For the most part we are assuming understanding of the input LANDFIRE datasets, 
 
 ## Getting data
 
-We assume that you already have the datasets of interest.  There are multiple ways to get LANDFIRE data including:
+We assume that you already have the datasets of interest.  
+
+There are multiple ways to get LANDFIRE data including:
 
 1. How the data was obtained for this wiki: downloading [CONUS-wide datasets](https://landfire.gov/data/FullExtentDownloads).  We often do this as we work on multiple landscapes across the US. 
 2. [rlandfire](https://github.com/bcknr/rlandfire) package which works super well to ingest single or multiple LANDFIRE datasets for a single landscape.  
 3. [LANDFIRE data viewer](https://www.landfire.gov/viewer/).  This tool allows you to download the datasets from an online interface.  This can be an effective way to grab LANDFIRE data for single landscapes.
+
+**Our code relies on .csv files for building attribute tables.  If you use the rlandfire package you will need to download separately by visiting the page for each input dataset, e.g., 'https://landfire.gov/sites/default/files/CSV/LF2020/LF20_BPS_220.csv'**
 
 ## The fine print
 
