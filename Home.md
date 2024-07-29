@@ -21,6 +21,10 @@ There are multiple ways to get LANDFIRE data including:
 
 **Our code relies on .csv files for building attribute tables.  If you use the rlandfire package you will need to download separately by visiting the page for each input dataset, e.g., 'https://landfire.gov/sites/default/files/CSV/LF2020/LF20_BPS_220.csv'**
 
+
+## Data for this Wiki
+ADD DATA FOR THIS WIKI 
+
 ## The fine print
 
 We currently use this code often, but things break, packages get updated, and we may make improvements we forget to upload here.  Additionally, many LANDFIRE datasets are being updated annually (!) so input dataset names will always need to be checked. 
