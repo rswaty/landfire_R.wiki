@@ -14,7 +14,7 @@ For the most part we are assuming understanding of the input LANDFIRE datasets, 
 We assume that you already have the datasets of interest.  There are multiple ways to get LANDFIRE data including:
 
 1. the [rlandfire](https://github.com/bcknr/rlandfire) package which works super well to ingest single or multiple LANDFIRE datasets for a single landscape.  
-2. downloading (CONUS-wide datasets)[https://landfire.gov/data/FullExtentDownloads}.  We often do this as we work on multiple landscapes across the US. 
+2. downloading [CONUS-wide datasets](https://landfire.gov/data/FullExtentDownloads).  We often do this as we work on multiple landscapes across the US. 
 3. the [LANDFIRE data viewer](https://www.landfire.gov/viewer/).  This tool allows you to download the datasets from an online interface.  This can be an effective way to grab LANDFIRE data for single landscapes.
 
 ## The fine print
