@@ -5,7 +5,7 @@ The code below is used to process LANDFIRE's [Biophysical Settings](https://land
 
 ```{r read shapefile}
 # Read the shapefile from the "inputs/" directory
-shp <- st_read("inputs/") %>% 
+shp <- st_read("inputs/aoi/") %>% 
   # Transform the coordinate reference system to EPSG:5070
   st_transform(crs = 5070) %>%
   # Union all geometries into a single geometry
