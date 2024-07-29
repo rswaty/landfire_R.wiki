@@ -2,7 +2,7 @@ Welcome to the landfire_R wiki!  Basically we want to share R code we use to pro
 
 ## How to interact with this wiki
 
-For the most part we are assuming understanding of the input LANDFIRE datasets, a fair amount of R proficiency and file organization.  We will use the following basic conventions:
+**For the most part we are assuming understanding of the input LANDFIRE datasets, a fair amount of R proficiency and file organization.  We will use the following basic conventions:**
 
 1. Input datasets will be in a directory named 'inputs', with subdirectories for specific datasets, e.g., 'data/LF2020_BPS_220_CONUS/LF2020_BPS_220_CONUS/Tif/LC20_BPS_220.tif'
 2. We will install all dependencies on every page (e.g., packages and area of interest shapefiles if used).  There will likely be packages installed at the top of each page that you will not need, depending on the code chunk(s) you use.
