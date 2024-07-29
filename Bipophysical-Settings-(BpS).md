@@ -1,0 +1,1 @@
+The code below is used to process LANDFIRE's [Biophysical Settings](https://landfire.gov/vegetation/bps)
