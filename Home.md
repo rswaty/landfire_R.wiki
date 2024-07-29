@@ -4,18 +4,18 @@ Welcome to the landfire_R wiki!  Basically we want to share R code we use to pro
 
 For the most part we are assuming understanding of the input LANDFIRE datasets, a fair amount of R proficiency and file organization.  We will use the following basic conventions:
 
-1. input datasets will be in a directory named 'inputs', with subdirectories for specific datasets, e.g., 'data/LF2020_BPS_220_CONUS/LF2020_BPS_220_CONUS/Tif/LC20_BPS_220.tif'
-2. we will install all dependencies on every page (e.g., packages and area of interest shapefiles if used)
-3. we will save outputs to a directory named 'outputs'
-4. as written most code generates files with 'generic' file names, e.g., 'bps_aoi.tif'.  Be careful to name outputs as appropriate if working on multiple landscapes to insure you don't confuse outputs.  We often have landscape-specific r-studio projects with all inputs, code and outputs.
+1. Input datasets will be in a directory named 'inputs', with subdirectories for specific datasets, e.g., 'data/LF2020_BPS_220_CONUS/LF2020_BPS_220_CONUS/Tif/LC20_BPS_220.tif'
+2. We will install all dependencies on every page (e.g., packages and area of interest shapefiles if used).  There will likely be packages installed at the top of each page that you will not need, depending on the code chunk(s) you use.
+3. We will save outputs to a directory named 'outputs'
+4. As written most code generates files with 'generic' file names, e.g., 'bps_aoi.tif'.  Be careful to name outputs as appropriate if working on multiple landscapes to insure you don't confuse outputs.  We often have landscape-specific r-studio projects with all inputs, code and outputs.
 
 ## Getting data
 
 We assume that you already have the datasets of interest.  There are multiple ways to get LANDFIRE data including:
 
-1. the [rlandfire](https://github.com/bcknr/rlandfire) package which works super well to ingest single or multiple LANDFIRE datasets for a single landscape.  
-2. downloading [CONUS-wide datasets](https://landfire.gov/data/FullExtentDownloads).  We often do this as we work on multiple landscapes across the US. 
-3. the [LANDFIRE data viewer](https://www.landfire.gov/viewer/).  This tool allows you to download the datasets from an online interface.  This can be an effective way to grab LANDFIRE data for single landscapes.
+1. How the data was obtained for this wiki: downloading [CONUS-wide datasets](https://landfire.gov/data/FullExtentDownloads).  We often do this as we work on multiple landscapes across the US. 
+2. [rlandfire](https://github.com/bcknr/rlandfire) package which works super well to ingest single or multiple LANDFIRE datasets for a single landscape.  
+3. [LANDFIRE data viewer](https://www.landfire.gov/viewer/).  This tool allows you to download the datasets from an online interface.  This can be an effective way to grab LANDFIRE data for single landscapes.
 
 ## The fine print
 
