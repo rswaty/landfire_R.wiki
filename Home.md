@@ -7,7 +7,15 @@ For the most part we are assuming understanding of the input LANDFIRE datasets, 
 1. input datasets will be in a directory named 'data', with subdirectories for specific datasets, e.g., 'data/LF2020_BPS_220_CONUS/LF2020_BPS_220_CONUS/Tif/LC20_BPS_220.tif'
 2. we will install all dependencies on every page (e.g., packages and area of interest shapefiles if used)
 3. we will save outputs to a directory named 'outputs'
-4. as written most code generates files with 'generic' file names, e.g., 'bps_aoi.tif'.  Be careful to name outputs as appropriate if working on multiple landscapes to insure you don't confuse outputs.  I often have landscape-specific r-studio projects with all inputs, code and outputs.
+4. as written most code generates files with 'generic' file names, e.g., 'bps_aoi.tif'.  Be careful to name outputs as appropriate if working on multiple landscapes to insure you don't confuse outputs.  We often have landscape-specific r-studio projects with all inputs, code and outputs.
+
+## Getting data
+
+We assume that you already have the datasets of interest.  There are multiple ways to get LANDFIRE data including:
+
+1. the [rlandfire](https://github.com/bcknr/rlandfire) package which works super well to ingest single or multiple LANDFIRE datasets for a single landscape.  
+2. downloading (CONUS-wide datasets)[https://landfire.gov/data/FullExtentDownloads}.  We often do this as we work on multiple landscapes across the US. 
+3. the [LANDFIRE data viewer](https://www.landfire.gov/viewer/).  This tool allows you to download the datasets from an online interface.  This can be an effective way to grab LANDFIRE data for single landscapes.
 
 ## The fine print
 
