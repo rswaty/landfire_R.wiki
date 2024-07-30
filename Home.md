@@ -1,6 +1,6 @@
 Welcome to the landfire_R wiki!  Basically we want to share R code we use to process [LANDFIRE](https://landfire.gov/) data in hopes of speeding up your work.  Most of the basic data processing code was initially written by GIS Analyst [Myles Walimaa](https://mwalimaa.github.io/portfolio/) then updated to the terra package and wrapped up here for you by Randy Swaty.  We'd love your comments and contributions.
 
-## How to interact with this Wiki
+## How to interact with this Wiki today
 
 **For the most part we are assuming understanding of the input LANDFIRE datasets, a fair amount of R proficiency and file organization.  We will use the following basic conventions:**
 
