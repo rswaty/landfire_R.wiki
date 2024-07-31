@@ -7,8 +7,6 @@ The code below is used to process LANDFIRE's [Existing Vegetation Cover](https:/
 
 Save them into your 'inputs' subdirectory. 
 
-**Also note-the VALUE field that may be in some LANDFIRE rasters has been changed to "Value".  Code reflects this--keep this in mind as you try the code with different versions of LANDFIRE data. 
-
 ## Load packages and assign value for charts
 
 ```{r load packages}
