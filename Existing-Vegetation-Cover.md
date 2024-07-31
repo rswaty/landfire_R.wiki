@@ -2,7 +2,8 @@ The code below is used to process LANDFIRE's [Existing Vegetation Cover](https:/
 
 **Important: in an effort to make maps and charts accessible, Sarah Hagen of The Nature Conservancy's LANDFIRE team created a custom color ramp that we will use in raster processing.  I then created a custom color file for use in the chart.  Please use these files:**
 
-
+[Accessible Color Ramp Attribute Table for EVC Raster](https://github.com/user-attachments/files/16446329/LF22_EVC_230_acc.csv)
+[Accessible Color Ramp for binned EVC chart](https://github.com/user-attachments/files/16446332/evc_group_acc.csv)
 
 Save them into your 'inputs' subdirectory. 
 
