@@ -10,7 +10,7 @@ Save them into your 'inputs' subdirectory.
 ## Load packages and assign value for charts
 
 ```{r load packages}
-
+library(forcats)
 library(foreign)
 library(raster)
 library(sf)
@@ -88,10 +88,6 @@ write.dbf(evc_aoi_atts, "outputs/evc_aoi.tif.vat.dbf")
 **NOTE: we do use the custom color file above for accessibility. And, this chart only presents the 'present' groups. **
 
 ```{r make EVC chart}
-# Load necessary libraries
-library(dplyr)
-library(ggplot2)
-library(forcats)
 
 # Create "type" column based on conditions
 evcname <- evc_aoi_atts %>% 
