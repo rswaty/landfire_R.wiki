@@ -85,7 +85,7 @@ write.dbf(evc_aoi_atts, "outputs/evc_aoi.tif.vat.dbf")
 
 "Quick" is a bit of a misnomer, though R does make it that way.  Myles Walimaa did the hard work of grouping the really fine classification of the EVC data so that the chart would be legible.  
 
-**NOTE: we do use the custom color file above for accessibility. And, this chart only presents the 'present' groups. **
+**NOTE: we do use the custom color file above for accessibility. And, this chart only presents the 'present' groups.**
 
 ```{r make EVC chart}
 
