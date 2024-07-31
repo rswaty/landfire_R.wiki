@@ -22,7 +22,7 @@ landscape_name <- "Allegheny National Forest"
 
 ```
 
-## Read in shapefile of Area of Interest (AOI), raster data and raw attribute table, then crop and mask raster
+## Read in shapefile of Area of Interest (AOI); read, crop and mask raster data; and read raw attribute table
 
 ```{r read datasets}
 # Read the shapefile from the "inputs/" directory
