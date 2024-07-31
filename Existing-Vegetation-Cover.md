@@ -48,3 +48,4 @@ evc_aoi <- rast("inputs/LF2022_EVC_230_CONUS/LC22_EVC_230.tif") %>%
 evc_conus_atts <- read.csv("inputs/LF22_EVC_230_acc.csv")
 
 ```
+
