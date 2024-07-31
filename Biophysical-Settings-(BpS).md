@@ -14,7 +14,7 @@ landscape_name <- "Allegheny National Forest"
 
 ```
 
-## Load in area of interest shapefile for crop and mask operations
+c
 
 ```{r read datasets}
 # Read the shapefile from the "inputs/" directory
