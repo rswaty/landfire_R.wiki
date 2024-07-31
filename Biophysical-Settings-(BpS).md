@@ -1,5 +1,18 @@
 The code below is used to process LANDFIRE's [Biophysical Settings](https://landfire.gov/vegetation/bps) data.
 
+## Load packages and assign value for charts
+
+```{r load packages}
+
+library(foreign)
+library(raster)
+library(sf)
+library(terra)
+library(tidyverse)
+
+landscape_name <- "Allegheny National Forest"
+
+```
 
 ## Load in area of interest shapefile for crop and mask operations
 
