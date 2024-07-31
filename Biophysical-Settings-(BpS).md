@@ -14,7 +14,7 @@ landscape_name <- "Allegheny National Forest"
 
 ```
 
-c
+Read in shapefile of Area of Interest (AOI), raster data and raw attribute table, then crop and mask raster
 
 ```{r read datasets}
 # Read the shapefile from the "inputs/" directory
@@ -45,10 +45,10 @@ bps_conus_atts <- read.csv("inputs/LF2020_BPS_220_CONUS/LF20_BPS_220.csv")
 
 ```
 
-## Crop and mask raster, build attribute table, write files to outputs folder
+## Build attribute table, write files to outputs folder
 
 
-```{r process raster}
+```{r build and write attribute table and more}
 # Assign the first level of bps_aoi to bps_conus_atts
 levels(bps_aoi)[[1]] <- bps_conus_atts
 
