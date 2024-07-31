@@ -81,3 +81,101 @@ writeRaster(evc_aoi, "outputs/evc_aoi2.tif",
 write.dbf(evc_aoi_atts, "outputs/evc_aoi.tif.vat.dbf")
 
 ```
+
+## Quick ggplot chart of top EVCs
+
+"Quick" is a bit of a misnomer, though R does make it that way.  Myles Walimaa did the hard work of grouping the really fine classification of the EVC data so that the chart would be legible.  
+
+**NOTE: we do use the custom color file above for accessibility. And, this chart only presents the 'present' groups. **
+
+```{r make EVC chart}
+
+# create "type" column based on conditions
+evcname <- evc_aoi_atts %>% 
+  mutate(type = if_else(VALUE %in% 11, "Open Water",
+                                             if_else(VALUE %in% 12, "Snow / Ice",
+                                                     if_else(VALUE %in% c(13:25), "Developed",
+                                                             if_else(VALUE %in% 31, "Barren",
+                                                                     if_else(VALUE %in% c(60:70), "Agriculture",
+                                                                             if_else(VALUE %in% 32, "Quarries",
+                                                                                     if_else(VALUE %in% 100, "Sparse Vegetation",
+                                                                                             if_else(VALUE %in% c(101:199), "Tree",
+                                                                                                     if_else(VALUE %in% c(201:299), "Shrub",
+                                                                                                             if_else(VALUE %in% c(301:399), "Herb",
+                                                                                                                     "Other")))))))))))
+
+
+
+# create reverse substr() function
+revSubstr <- function(x, start, stop) {
+  x <- strsplit(x, "")
+  sapply(x, 
+         function(x) paste(rev(rev(x)[start:stop]), collapse = ""), 
+         USE.NAMES = FALSE)  }
+
+# create cover column based on 2nd and 3rd to last VALUEs of classname
+# if "Other" type, make 0
+evcname <- evcname %>% mutate(cover = as.numeric(if_else(VALUE > 100,
+                                                         revSubstr(evcname$CLASSNAMES, start = 2, stop = 3),
+                                                         "0")))
+
+# create bin breaks for grouping
+breaks <- seq(0, 100, 10)
+# create intervals for grouping and summarize
+# also create factor order for "type"
+evcgroup <- evcname %>%
+  mutate(interval = cut(cover,
+                        breaks, 
+                        include.lowest = TRUE, 
+                        right = T,
+                        labels = c("0-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79", 
+                                   "80-89", "90-100")),
+         type = factor(type, levels = c("Tree", "Shrub", "Herb", "Open Water", "Snow / Ice", "Developed", "Agriculture", "Sparse Vegetation", "Barren", "Quarries", "Other"))) %>%
+  group_by(type, interval) %>%
+  summarize(COUNT = sum(Freq),
+            acres = sum(ACRES),
+            rel_percent = sum(REL_PERCENT))
+
+# add label and legend names based on condition
+evcgroup <- evcgroup %>% mutate(label = if_else(type %in% c("Tree", "Shrub", "Herb"),
+                                                paste0(type, " Cover = ", interval, "%"), as.character(type)),
+                                legend = if_else(type %in% c("Tree", "Shrub", "Herb", "Open Water"),
+                                                 type, as.factor("Other")))
+
+# turn current label order to factors
+evclabel.list <- evcgroup$label
+evcgroup <- evcgroup %>% mutate(label = fct_rev(factor(label, evclabel.list)))
+
+# join in custom cols column to color bars by specific label
+
+evc_group_cols <- read.csv("inputs/evc_group_acc.csv")
+
+evcgroup <- left_join(evcgroup, evc_group_cols, by = "label")
+
+evcgroup$label <- factor(evcgroup$label, levels = rev(evcgroup$label))
+
+evcgroup <- evcgroup %>%
+  filter(rel_percent > 0.01)
+
+# plot
+evcChart <-
+  ggplot(data = evcgroup, aes(x = label, y = rel_percent, fill = colors)) +
+  geom_bar(stat = "identity") +
+  labs(
+    title = "Existing Vegetation Cover",
+    caption = "Data from landfire.gov",
+    x = "Amount of landscape",
+    y = "Most dominant lifeform") +
+  scale_fill_identity() +
+  coord_flip() +
+  theme_classic(base_size = 12)+
+  theme(legend.position = "none") 
+
+
+evcChart
+
+# save the plot
+ggsave("outputs/evcclass_barplot.png", width = 12, height = 9)
+```
+
+
