@@ -86,3 +86,40 @@ write.table(EVTColorFile, file = "outputs/EVTColorFile.txt", sep = ",",  # Speci
             row.names = FALSE, col.names = FALSE, quote = FALSE)  # Exclude row and column names, and disable quoting
 
 ```
+
+## Quick ggplot chart of top EVTs
+
+```{r make EVT chart with ggplot}
+evt_aoi_atts <- read.csv("outputs/evt_aoi_attributes.csv")
+
+evtname10 <- evt_aoi_atts %>%
+  group_by(EVT_NAME) %>%
+  summarize(ACRES = sum(ACRES),
+            REL_PERCENT = sum(REL_PERCENT)) %>%
+  arrange(desc(REL_PERCENT)) %>%
+  top_n(n = 10, wt = REL_PERCENT)
+
+# plot
+evt_chart <- 
+  ggplot(data = evtname10, aes(x = EVT_NAME, y = REL_PERCENT)) +
+  geom_bar(stat = "identity", fill = "#5c5163") +
+  coord_flip() +
+  scale_x_discrete(limits = rev(evtname10$EVT_NAME)) +
+  theme_bw() +
+  labs(
+    title = "Top 10 Existing Vegetation Types",
+    subtitle = landscape_name,
+    x = "",
+    y = "Percent",
+    caption = "Represents dominant vegetation systems as of 2020. /n Based on LANDFIRE's Existing Vegetation Type data.  Data available at https://www.landfire.gov/viewer. Randy Swaty, Ecologist, rswaty@tnc.org") +
+  theme(plot.title.position = "plot", #NEW parameter. Apply for subtitle too.
+        plot.caption.position =  "plot",
+        panel.grid.minor.y = element_blank(),
+        panel.grid.major.y = element_blank())
+  
+
+evt_chart
+
+ggsave("outputs/evtChart.png", width = 12, height = 5)
+
+```
