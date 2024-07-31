@@ -1,1 +1,1 @@
-blah
+The code below is used to process LANDFIRE's [Existing Vegetation Type-Ecological Systems](https://landfire.gov/vegetation/evt) data.
