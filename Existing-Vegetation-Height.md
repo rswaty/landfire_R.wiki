@@ -52,9 +52,6 @@ evc_conus_atts <- read.csv("inputs/LF22_EVC_230_acc.csv")
 
 ```{r build EVH raster table, write files}
 
-# Load the CSV file containing attributes for the EVC data
-evh_conus_atts <- read.csv("inputs/LF22_EVH_230_acc.csv")
-
 # Assign the attribute table to the raster levels
 levels(evh_aoi)[[1]] <- evh_conus_atts
 
