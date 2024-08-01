@@ -90,10 +90,6 @@ write.dbf(evh_aoi_atts, "outputs/evh_aoi.tif.vat.dbf")
 **NOTE: we do use the custom color file above for accessibility. And, this chart only presents the 'present' groups.**
 
 ```{r make EVH chart}
-# Load necessary libraries
-library(dplyr)
-library(ggplot2)
-library(forcats)
 
 # Create a new dataframe 'evhname' with additional columns 'type' and 'height_m'
 evhname <- evh_aoi_atts %>% 
