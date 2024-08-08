@@ -40,7 +40,7 @@ vect(shp)
 # Plot the shapefile
 plot(shp)
 
-evc_aoi <- rast("inputs/LF2022_EVC_230_CONUS/LC22_EVC_230.tif") %>%
+evh_aoi <- rast("inputs/LF2022_EVH_230_CONUS/LC22_EVH_230.tif") %>%
   crop(shp) %>%
   mask(shp)
 
